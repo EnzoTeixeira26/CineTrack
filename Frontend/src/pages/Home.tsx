@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { IonContent, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonPage, IonSearchbar, IonSpinner, useIonRouter} from '@ionic/react';
+import { IonContent, IonHeader, IonIcon, IonInfiniteScroll, IonInfiniteScrollContent, IonPage, IonSearchbar, IonSpinner, useIonRouter, useIonViewWillEnter,} from '@ionic/react';
 import { logOutOutline } from 'ionicons/icons';
 import type { InfiniteScrollCustomEvent } from '@ionic/react';
 import ObraCard from '../components/ObraCard';
@@ -54,9 +54,9 @@ export default function Home() {
     }
   }, [fetchPage]);
 
-  useEffect(() => {
+  useIonViewWillEnter(() => {
     reload();
-  }, [reload]);
+  });
 
   const loadMore = async (event: InfiniteScrollCustomEvent) => {
     if (loading || !hasMore) {
