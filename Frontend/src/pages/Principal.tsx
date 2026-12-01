@@ -39,7 +39,7 @@ export default function Principal() {
               Entrar com E-mail
             </IonButton>
 
-            <div className="landing-divider">
+           {/*} <div className="landing-divider">
               <span>ou continue com</span>
             </div>
 
@@ -51,7 +51,7 @@ export default function Principal() {
             <IonButton expand="block" fill="outline" className="landing-btn-social" onClick={() => alert('Login com Apple em breve')}>
               <IonIcon slot="start" icon={logoApple} />
               Continuar com Apple
-            </IonButton>
+            </IonButton>*/}
 
             <p className="landing-register-text">
               Ainda não tem conta?{' '}
