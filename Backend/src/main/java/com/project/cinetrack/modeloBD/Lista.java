@@ -1,5 +1,7 @@
 package com.project.cinetrack.modeloBD;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -13,6 +15,7 @@ public class Lista {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler", "senhaHash"})
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
@@ -21,7 +24,7 @@ public class Lista {
     private String nome;
 
     @Column(nullable = false, length = 20)
-    private String tipo = "CUSTOM"; // FAVORITOS, WATCHLIST, CUSTOM
+    private String tipo = "CUSTOM";
 
     @Column(columnDefinition = "TEXT")
     private String descricao;
@@ -32,6 +35,7 @@ public class Lista {
     @Column(name = "data_criacao", nullable = false, updatable = false)
     private LocalDateTime dataCriacao = LocalDateTime.now();
 
+    @JsonIgnore
     @OneToMany(mappedBy = "lista", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<ListaItem> itens = new ArrayList<>();
 
@@ -99,5 +103,5 @@ public class Lista {
         this.itens = itens;
     }
 
-    
+   
 }

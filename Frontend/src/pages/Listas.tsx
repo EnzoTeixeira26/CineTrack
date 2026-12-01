@@ -42,10 +42,12 @@ export default function Listas() {
     listasService
       .listarPorUsuario(user.id)
       .then((data) => {
-        // BLINDAGEM AQUI
         setListas(Array.isArray(data) ? data : []);
       })
-      .catch(() => setErro('Não foi possível carregar suas listas.'))
+      .catch((err) => {
+        console.error(err);
+        setErro(err?.response?.data?.message || 'Não foi possível carregar suas listas.');
+      })
       .finally(() => setLoading(false));
   };
 
@@ -74,8 +76,9 @@ export default function Listas() {
       setDescricao('');
       setPublica(false);
       carregar();
-    } catch {
-      setErro('Não foi possível criar a lista.');
+    } catch (err: any) {
+      console.error("ERRO AO CRIAR LISTA:", err?.response?.data);
+      setErro(err?.response?.data?.message || 'Erro ao criar lista (veja o console F12).');
     } finally {
       setEnviando(false);
     }
@@ -206,7 +209,7 @@ export default function Listas() {
         <IonToast
           isOpen={!!erro}
           message={erro ?? ''}
-          duration={3000}
+          duration={4000}
           color="danger"
           onDidDismiss={() => setErro(null)}
         />

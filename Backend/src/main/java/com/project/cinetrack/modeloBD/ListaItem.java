@@ -1,6 +1,7 @@
 package com.project.cinetrack.modeloBD;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
 
@@ -18,7 +19,8 @@ public class ListaItem {
     @JoinColumn(name = "lista_id", nullable = false)
     private Lista lista;
 
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.EAGER, optional = false)
     @JoinColumn(name = "obra_id", nullable = false)
     private Obra obra;
 

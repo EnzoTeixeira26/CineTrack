@@ -41,6 +41,7 @@ export const listasService = {
     publica: boolean;
   }): Promise<Lista> => {
     const { data } = await api.post<Lista>('/listas', payload);
+    // Limpa o cache do usuário para forçar a atualização
     await cache.remove(`listas:user:${payload.usuarioId}`);
     return data;
   },
