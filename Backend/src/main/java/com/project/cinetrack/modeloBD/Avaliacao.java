@@ -5,8 +5,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "avaliacao",
-       uniqueConstraints = @UniqueConstraint(columnNames = {"usuario_id", "obra_id"}))
+@Table(name = "avaliacao")
 public class Avaliacao {
 
     @Id
@@ -77,6 +76,4 @@ public class Avaliacao {
     public void setDataAvaliacao(LocalDateTime dataAvaliacao) {
         this.dataAvaliacao = dataAvaliacao;
     }
-
-    
 }

@@ -1,6 +1,5 @@
 package com.project.cinetrack.services;
 
-import com.project.cinetrack.exceptions.BusinessException;
 import com.project.cinetrack.exceptions.ResourceNotFoundException;
 import com.project.cinetrack.modeloBD.Avaliacao;
 import com.project.cinetrack.modeloBD.Obra;
@@ -49,9 +48,6 @@ public class AvaliacaoService {
 
     @Transactional
     public Avaliacao criar(Long usuarioId, Long obraId, BigDecimal nota, String comentario) {
-        if (avaliacaoRepository.existsByUsuarioIdAndObraId(usuarioId, obraId)) {
-            throw new BusinessException("Usuário já avaliou esta obra");
-        }
         Usuario usuario = usuarioRepository.findById(usuarioId)
                 .orElseThrow(() -> new ResourceNotFoundException("Usuário não encontrado: " + usuarioId));
         Obra obra = obraRepository.findById(obraId)

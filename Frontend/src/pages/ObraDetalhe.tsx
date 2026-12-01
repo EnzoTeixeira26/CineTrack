@@ -1,13 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { IonButton,IonContent,IonHeader,IonIcon,IonPage,IonSpinner,IonToast,useIonRouter } from '@ionic/react';
+import { IonButton, IonContent, IonHeader, IonIcon, IonPage, IonSpinner, IonToast, useIonRouter } from '@ionic/react';
 import { arrowBackOutline, star } from 'ionicons/icons';
 import { obrasService } from '../services/obras';
 import { avaliacoesService } from '../services/avaliacoes';
 import { historicosService } from '../services/historicos';
 import { useAuth } from '../contexts/AuthContext';
 import type { Avaliacao, Obra, StatusHistorico } from '../types';
-import { notificationsService } from '../services/notifications';
 import './PagesCSS/ObraDetalhe.css';
 
 const STATUS_OPTIONS: { value: StatusHistorico; label: string }[] = [
@@ -30,7 +29,6 @@ export default function ObraDetalhe() {
   const [statusAtual, setStatusAtual] = useState<StatusHistorico | null>(null);
   const [nota, setNota] = useState(8);
   const [comentario, setComentario] = useState('');
-  const [minhaReviewId, setMinhaReviewId] = useState<number | null>(null);
   const [enviandoReview, setEnviandoReview] = useState(false);
 
   useEffect(() => {
@@ -46,12 +44,6 @@ export default function ObraDetalhe() {
         setObra(o);
         setReviews(rs);
         if (user) {
-          const minha = rs.find((r) => r.usuario.id === user.id);
-          if (minha) {
-            setMinhaReviewId(minha.id);
-            setNota(Number(minha.nota));
-            setComentario(minha.comentario ?? '');
-          }
           historicosService
             .listarPorUsuario(user.id)
             .then((hist) => {
@@ -68,49 +60,35 @@ export default function ObraDetalhe() {
   }, [id, user]);
 
   const handleStatus = async (status: StatusHistorico) => {
-  if (!user) {
-    setErro('Faça login para salvar na sua estante.');
-    return;
-  }
-  try {
-    await historicosService.registrar({
-      usuarioId: user.id,
-      obraId: Number(id),
-      status,
-    });
-    setStatusAtual(status);
-
-    if (obra?.dataLancamento) {
-      if (status === 'QUERO_VER') {
-        await notificationsService.scheduleReleaseNotification({
-          obraId: obra.id,
-          titulo: obra.titulo,
-          dataLancamento: obra.dataLancamento,
-        });
-      } else {
-        await notificationsService.cancelForObra(obra.id);
-      }
+    if (!user) {
+      setErro('Faça login para salvar na sua estante.');
+      return;
     }
-  } catch {
-    setErro('Erro ao salvar status.');
-  }
-};
+    try {
+      await historicosService.registrar({
+        usuarioId: user.id,
+        obraId: Number(id),
+        status,
+      });
+      setStatusAtual(status);
+    } catch {
+      setErro('Erro ao salvar status.');
+    }
+  };
 
   const submitReview = async () => {
     if (!user || !obra) return;
     setEnviandoReview(true);
     try {
-      if (minhaReviewId) {
-        await avaliacoesService.atualizar(minhaReviewId, { nota, comentario });
-      } else {
-        const criada = await avaliacoesService.criar({
-          usuarioId: user.id,
-          obraId: obra.id,
-          nota,
-          comentario,
-        });
-        setMinhaReviewId(criada.id);
-      }
+      await avaliacoesService.criar({
+        usuarioId: user.id,
+        obraId: obra.id,
+        nota,
+        comentario,
+      });
+      
+      setComentario('');
+      
       const rs = await avaliacoesService.listarPorObra(obra.id);
       setReviews(rs);
       const atualizada = await obrasService.buscarPorId(obra.id);
@@ -235,7 +213,7 @@ export default function ObraDetalhe() {
 
         {isAuthenticated && (
           <div className="detalhe-review-form">
-            <h3>{minhaReviewId ? 'Sua avaliação' : 'Avaliar esta obra'}</h3>
+            <h3>Deixar um comentário</h3>
             <div className="detalhe-nota-input">
               <input
                 type="range"
@@ -260,7 +238,7 @@ export default function ObraDetalhe() {
               onClick={submitReview}
               disabled={enviandoReview}
             >
-              {enviandoReview ? <IonSpinner name="dots" /> : 'Salvar avaliação'}
+              {enviandoReview ? <IonSpinner name="dots" /> : 'Enviar avaliação'}
             </IonButton>
           </div>
         )}

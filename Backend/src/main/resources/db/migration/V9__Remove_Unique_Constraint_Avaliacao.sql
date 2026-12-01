@@ -1,0 +1,1 @@
+ALTER TABLE avaliacao DROP CONSTRAINT IF EXISTS uq_avaliacao_usuario_obra;
