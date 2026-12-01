@@ -79,14 +79,14 @@ public class DataLoader {
                 criarObra("500 Dias com Ela", "(500) Days of Summer", "FILME",
                         "Tom, um romântico incorrigível, se apaixona por Summer, uma garota que não acredita em amor. Quando ela termina o relacionamento, ele revisita os 500 dias que passaram juntos.",
                         LocalDate.of(2009, 7, 17),
-                        "https://blogfca.pucminas.br/ccm/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-12-at-15.44.41-716x1024.jpeg", // fallback seguro
+                        "https://blogfca.pucminas.br/ccm/wp-content/uploads/2025/02/WhatsApp-Image-2025-02-12-at-15.44.41-716x1024.jpeg", 
                         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRzqP8Z5XWf9YeEFGiXDiL3hnY-FwXt03l_h9enqWrd3nhGaUewF8uydAnW&s=10",
                         95, null, 19913, generos(terror, comedia, drama)),
 
                 criarObra("Blue Valentine", "Blue Valentine", "FILME",
                         "Dean e Cindy tentam salvar um casamento em ruínas enquanto flashbacks mostram o início apaixonado do relacionamento e o desgaste que os levou ao divórcio.",
                         LocalDate.of(2010, 12, 29),
-                        "https://m.media-amazon.com/images/S/pv-target-images/05ca59a46cc7c5768f3b7f5c99dd5e909d0c01bf5383e595348087855b64d22b.jpg", // fallback
+                        "https://m.media-amazon.com/images/S/pv-target-images/05ca59a46cc7c5768f3b7f5c99dd5e909d0c01bf5383e595348087855b64d22b.jpg", 
                         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTwKrg8I24GgcCqyn6yJ1KMV656qA2plhGCElCAC_tMRFmpxndsVOl1uuM&s=10",
                         112, null, 46705, generos(terror, drama, romance)),
 
@@ -122,36 +122,36 @@ public class DataLoader {
                 criarObra("Corra!", "Get Out", "FILME",
                         "Um jovem negro visita a família da namorada branca em uma mansão isolada e descobre uma verdade aterrorizante sobre seus anfitriões.",
                         LocalDate.of(2017, 2, 24),
-                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWpFo8WZSfMrl5IQ55_oj32qDIsMMAIz6DpZeam-O-vH3NHGXMD7g-mlO8&s=10", // fallback
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWpFo8WZSfMrl5IQ55_oj32qDIsMMAIz6DpZeam-O-vH3NHGXMD7g-mlO8&s=10", 
                         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSFkvgSTiJkoLoJMUQ1QpP8rPgA6z_0hzOzJ3QEus0wGg&s=10",
                         104, null, 419430, generos(terror, drama)),
 
                 criarObra("A Bruxa", "The Witch", "FILME",
                         "Na Nova Inglaterra do século XVII, uma família puritana é expulsa da comunidade e se instala à beira de uma floresta, onde forças malignas começam a assombrá-los.",
                         LocalDate.of(2016, 2, 19),
-                        "https://br.web.img3.acsta.net/pictures/16/02/02/11/51/346769.jpg", // fallback
+                        "https://br.web.img3.acsta.net/pictures/16/02/02/11/51/346769.jpg", 
                         "https://rollingstone.com.br/wp-content/uploads/anya_taylor-joy_em_a_bruxa_foto_divulgacao__a24__robert_eggers_foto_jeff_spicergetty_images.jpg",
                         92, null, 196396, generos(terror, drama)),
 
                 criarObra("Alien: Romulus", "Alien: Romulus", "FILME",
                         "Um grupo de jovens colonos espaciais explora uma estação abandonada e se depara com a forma de vida mais aterrorizante do universo.",
                         LocalDate.of(2024, 8, 16),
-                        "https://image.tmdb.org/t/p/w500/m2zXTuNPkywdYLyWlVyJZW2QOJH.jpg", // fallback
-                        "https://image.tmdb.org/t/p/w1280/9fgh3Ns1iRzlQNYuJyK0ARQZU7w.jpg",
+                        "https://lumiere-a.akamaihd.net/v1/images/image003_20fd2ed7.png?region=0,0,331,425", 
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTaNNCAPevk42fe_KUabErfhvMSjQAQAzwGSm_zuzGQKA&s=10",
                         119, null, 945961, generos(terror, ficcao)),
 
 
                 criarObra("Batman", "The Batman", "FILME",
                         "Quando um assassino sádico começa a assassinar figuras políticas importantes de Gotham City, Batman é forçado a investigar a corrupção oculta na cidade.",
                         LocalDate.of(2022, 3, 3),
-                        "https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg",
+                        "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
                         "https://image.tmdb.org/t/p/w1280/b0PlSFdDwbyK0cf5RxwDpaOJQvQ.jpg",
                         176, null, 414906, generos(acao, drama)),
 
                 criarObra("Coringa", "Joker", "FILME",
                         "Arthur Fleck, um comediante fracassado, luta para encontrar seu lugar na sociedade e acaba se transformando no vilão Coringa.",
                         LocalDate.of(2019, 10, 3),
-                        "https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+                        "https://upload.wikimedia.org/wikipedia/pt/6/63/Joker_%282019%29.jpg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original",
                         "https://image.tmdb.org/t/p/w1280/n6bUvigpRFqSwmPp1m2YADdbRBc.jpg",
                         122, null, 475557, generos(drama)),
 
@@ -165,7 +165,7 @@ public class DataLoader {
                 criarObra("Duna", "Dune", "FILME",
                         "Paul Atreides viaja para o planeta mais perigoso do universo para garantir o futuro de sua família e seu povo.",
                         LocalDate.of(2021, 10, 22),
-                        "https://image.tmdb.org/t/p/w500/1E5baAaEse26fej7uHcjOgEE2t2.jpg",
+                        "https://upload.wikimedia.org/wikipedia/pt/a/a3/Dune_2021.jpeg?utm_source=pt.wikipedia.org&utm_campaign=index&utm_content=original",
                         "https://image.tmdb.org/t/p/w1280/jYEW5xZkZk2WTrdbMGAPFuBqbDc.jpg",
                         155, null, 438631, generos(ficcao, drama)),
 
@@ -229,28 +229,28 @@ public class DataLoader {
                 criarObra("Dexter: New Blood", "Dexter: New Blood", "SERIE",
                         "Dez anos após desaparecer no olho do furacão Laura, Dexter vive sob nome falso na pequena cidade de Iron Lake, Nova York.",
                         LocalDate.of(2021, 11, 7),
-                        "https://m.media-amazon.com/images/M/MV5BZGY4YjY5MGItNzM2NS00Y2M1LWFkYTYtZjI0ZDk3NTE0NmE0XkEyXkFqcGc@._V1_.jpg", // fallback
+                        "https://m.media-amazon.com/images/M/MV5BZGY4YjY5MGItNzM2NS00Y2M1LWFkYTYtZjI0ZDk3NTE0NmE0XkEyXkFqcGc@._V1_.jpg",
                         "https://m.media-amazon.com/images/M/MV5BMTM3MmFlNmUtNTUzNy00YjQ4LWJkZjctMGU0YTg4ZGNiOWIwXkEyXkFqcGc@._V1_.jpg",
                         null, 1, 131927, generos(drama, terror)),
 
                 criarObra("Dexter: Original Sin", "Dexter: Original Sin", "SERIE",
                         "Em 1991, em Miami, o jovem Dexter Morgan passa de estudante a assassino em série vingativo, com a orientação de seu pai, Harry.",
                         LocalDate.of(2024, 12, 13),
-                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU0srloc5tJ_8rHh-3idw-FBEp9K0VR6yvFlRjKBrk0g&s=10", // fallback
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSU0srloc5tJ_8rHh-3idw-FBEp9K0VR6yvFlRjKBrk0g&s=10", 
                         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ2TZiTD8I0y7gKQJOWajDawjSOPb_bdBT6OujPNXDZunu3cAeja-AUao4&s=10",
                         null, 1, 219937, generos(drama, terror)),
 
                 criarObra("Dexter: Resurrection", "Dexter: Resurrection", "SERIE",
                         "Dexter Morgan acorda de um coma e parte para Nova York em busca de seu filho Harrison, enquanto seu passado o alcança.",
                         LocalDate.of(2025, 7, 11),
-                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDYqNZO25YTM_fCkvIvTsllJVtcfNrJMkCGy2NkWcfyE_BoLYxzyznZ4-5&s=10", // fallback
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQDYqNZO25YTM_fCkvIvTsllJVtcfNrJMkCGy2NkWcfyE_BoLYxzyznZ4-5&s=10", 
                         "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqn8DYolVTuLMM47VyF3qRRa0HzquL3aSi3WbCY1dbhcisZUvOqYLru1bY&s=10",
                         null, 1, 259909, generos(drama, terror)),
 
                 criarObra("Prison Break", "Prison Break", "SERIE",
                         "Michael Scofield se infiltra na prisão onde seu irmão está no corredor da morte para ajudá-lo a escapar.",
                         LocalDate.of(2005, 8, 29),
-                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUZaAnWPCNK7Kwm6hDd1svQmIibnT3FSGl1CheGKJTFQ&s=10", // fallback
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSUZaAnWPCNK7Kwm6hDd1svQmIibnT3FSGl1CheGKJTFQ&s=10",
                         "https://m.media-amazon.com/images/S/pv-target-images/06a81368395186e55ef7e435b0967d732a1bbd7572e111d533a3e554c4c7e8b9._SX1080_FMjpg_.jpg",
                         null, 5, 2288, generos(acao, drama)),
 
@@ -300,6 +300,8 @@ public class DataLoader {
             inseridos++;
         }
         log(inseridos, "obra(s)", "Seed de obras");
+        long total = obraRepository.count();
+        System.out.println("Total de obras no banco após o seed: " + total);
     }
 
     private Obra criarObra(String titulo, String tituloOriginal, String tipo,

@@ -11,10 +11,12 @@ public class WebConfig implements WebMvcConfigurer {
     public void addCorsMappings(CorsRegistry registry) {
         registry.addMapping("/**")
                 .allowedOriginPatterns(
-                        "http://localhost:8100",      // Ionic serve (dev)
+                        "http://localhost:*",         // Vite (5173), Ionic serve (8100), qualquer porta dev
+                        "http://127.0.0.1:*",         // Mesmo, mas via IP
                         "http://localhost",           // Capacitor Android
+                        "https://localhost",          // Capacitor Android (algumas versões)
                         "capacitor://localhost",      // Capacitor iOS
-                        "ionic://localhost"           // Ionic WebView 
+                        "ionic://localhost"           // Ionic WebView
                 )
                 .allowedMethods("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS")
                 .allowedHeaders("*")

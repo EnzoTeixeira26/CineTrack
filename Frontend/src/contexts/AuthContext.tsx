@@ -1,5 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import api, { TOKEN_KEY, USER_KEY } from '../services/api';
+import * as storage from '../services/storage';
+import { cache } from '../services/cache';
 import type { AuthResponse, LoginRequest, RegisterRequest, Usuario } from '../types';
 
 interface AuthContextData {
@@ -20,22 +22,32 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const storedToken = localStorage.getItem(TOKEN_KEY);
-    const storedUser = localStorage.getItem(USER_KEY);
-    if (storedToken && storedUser) {
-      setToken(storedToken);
+    const restore = async () => {
       try {
-        setUser(JSON.parse(storedUser));
-      } catch {
-        localStorage.removeItem(USER_KEY);
+        if (!storage.isHydrated()) await storage.hydrate();
+
+        const storedToken = storage.getItem(TOKEN_KEY);
+        const storedUser = storage.getItem(USER_KEY);
+
+        if (storedToken && storedUser) {
+          setToken(storedToken);
+          try {
+            setUser(JSON.parse(storedUser) as Usuario);
+          } catch {
+            await storage.removeItem(USER_KEY);
+          }
+        }
+      } finally {
+        setLoading(false);
       }
-    }
-    setLoading(false);
+    };
+    restore();
   }, []);
 
+
   const persist = (data: AuthResponse) => {
-    localStorage.setItem(TOKEN_KEY, data.token);
-    localStorage.setItem(USER_KEY, JSON.stringify(data.usuario));
+    storage.setItem(TOKEN_KEY, data.token);
+    storage.setItem(USER_KEY, JSON.stringify(data.usuario));
     setToken(data.token);
     setUser(data.usuario);
   };
@@ -50,12 +62,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     persist(data);
   };
 
-  const logout = () => {
-    localStorage.removeItem(TOKEN_KEY);
-    localStorage.removeItem(USER_KEY);
-    setToken(null);
-    setUser(null);
-  };
+  const logout = async () => {
+  storage.removeItem(TOKEN_KEY);
+  storage.removeItem(USER_KEY);
+  await cache.clear();           // limpa o @ionic/storage
+  setToken(null);
+  setUser(null);
+};
 
   return (
     <AuthContext.Provider

@@ -44,6 +44,7 @@ public class SecurityConfig {
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
             .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/obras/**").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/generos/**").permitAll()
@@ -59,15 +60,20 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
+
         config.setAllowedOriginPatterns(List.of(
-                "http://localhost:8100",
+                "http://localhost:*",
+                "http://127.0.0.1:*",
                 "http://localhost",
+                "https://localhost",
                 "capacitor://localhost",
                 "ionic://localhost",
                 "https://*.onrender.com"
         ));
+
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "PATCH", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
+        config.setExposedHeaders(List.of("Authorization")); 
         config.setAllowCredentials(true);
         config.setMaxAge(3600L);
 

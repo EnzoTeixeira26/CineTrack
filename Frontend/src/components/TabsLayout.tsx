@@ -14,10 +14,12 @@ import Listas from '../pages/Listas';
 import ListaDetalhe from '../pages/ListaDetalhe';
 import Perfil from '../pages/Perfil';
 import './ComponentsCSS/TabsLayout.css';
+import OfflineBanner from './OfflineBanner';
 
 export default function TabsLayout() {
   return (
     <IonTabs>
+      <OfflineBanner />
       <IonRouterOutlet>
         <Route path="/app/home" element={<Home />} />
         <Route path="/app/estante" element={<MinhaEstante />} />

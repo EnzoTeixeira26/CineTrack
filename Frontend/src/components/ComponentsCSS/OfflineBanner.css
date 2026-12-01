@@ -1,0 +1,15 @@
+.offline-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: #7f1d1d;
+  color: #fecaca;
+  font-size: 12px;
+  font-weight: 600;
+  border-bottom: 1px solid #991b1b;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}

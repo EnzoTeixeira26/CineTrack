@@ -7,6 +7,7 @@ import { avaliacoesService } from '../services/avaliacoes';
 import { historicosService } from '../services/historicos';
 import { useAuth } from '../contexts/AuthContext';
 import type { Avaliacao, Obra, StatusHistorico } from '../types';
+import { notificationsService } from '../services/notifications';
 import './PagesCSS/ObraDetalhe.css';
 
 const STATUS_OPTIONS: { value: StatusHistorico; label: string }[] = [
@@ -67,21 +68,33 @@ export default function ObraDetalhe() {
   }, [id, user]);
 
   const handleStatus = async (status: StatusHistorico) => {
-    if (!user) {
-      setErro('Faça login para salvar na sua estante.');
-      return;
+  if (!user) {
+    setErro('Faça login para salvar na sua estante.');
+    return;
+  }
+  try {
+    await historicosService.registrar({
+      usuarioId: user.id,
+      obraId: Number(id),
+      status,
+    });
+    setStatusAtual(status);
+
+    if (obra?.dataLancamento) {
+      if (status === 'QUERO_VER') {
+        await notificationsService.scheduleReleaseNotification({
+          obraId: obra.id,
+          titulo: obra.titulo,
+          dataLancamento: obra.dataLancamento,
+        });
+      } else {
+        await notificationsService.cancelForObra(obra.id);
+      }
     }
-    try {
-      await historicosService.registrar({
-        usuarioId: user.id,
-        obraId: Number(id),
-        status,
-      });
-      setStatusAtual(status);
-    } catch {
-      setErro('Erro ao salvar status.');
-    }
-  };
+  } catch {
+    setErro('Erro ao salvar status.');
+  }
+};
 
   const submitReview = async () => {
     if (!user || !obra) return;
