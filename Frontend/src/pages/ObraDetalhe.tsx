@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { IonButton, IonContent, IonHeader, IonIcon, IonPage, IonSpinner, IonToast, useIonRouter } from '@ionic/react';
-import { arrowBackOutline, star } from 'ionicons/icons';
+import { arrowBackOutline, star, heart, heartOutline } from 'ionicons/icons';
 import { obrasService } from '../services/obras';
 import { avaliacoesService } from '../services/avaliacoes';
 import { historicosService } from '../services/historicos';
+import { listasService } from '../services/listas';
+import { notificationsService } from '../services/notifications';
 import { useAuth } from '../contexts/AuthContext';
 import type { Avaliacao, Obra, StatusHistorico } from '../types';
 import './PagesCSS/ObraDetalhe.css';
@@ -24,12 +26,17 @@ export default function ObraDetalhe() {
   const [obra, setObra] = useState<Obra | null>(null);
   const [reviews, setReviews] = useState<Avaliacao[]>([]);
   const [loading, setLoading] = useState(true);
+  
   const [erro, setErro] = useState<string | null>(null);
+  const [sucesso, setSucesso] = useState<string | null>(null);
 
   const [statusAtual, setStatusAtual] = useState<StatusHistorico | null>(null);
   const [nota, setNota] = useState(8);
   const [comentario, setComentario] = useState('');
   const [enviandoReview, setEnviandoReview] = useState(false);
+
+  const [isFavorito, setIsFavorito] = useState(false);
+  const [listaFavoritosId, setListaFavoritosId] = useState<number | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -43,12 +50,27 @@ export default function ObraDetalhe() {
         if (!active) return;
         setObra(o);
         setReviews(rs);
+        
         if (user) {
           historicosService
             .listarPorUsuario(user.id)
             .then((hist) => {
               const meu = hist.find((h) => h.obra.id === obraId);
               if (meu) setStatusAtual(meu.status);
+            })
+            .catch(() => {});
+
+          listasService.listarPorUsuario(user.id)
+            .then((listas) => {
+              const fav = listas.find((l) => l.tipo === 'FAVORITOS');
+              if (fav) {
+                setListaFavoritosId(fav.id);
+                listasService.listarItens(fav.id).then((itens) => {
+                  if (itens.some((i) => i.obra.id === obraId)) {
+                    setIsFavorito(true);
+                  }
+                });
+              }
             })
             .catch(() => {});
         }
@@ -71,8 +93,46 @@ export default function ObraDetalhe() {
         status,
       });
       setStatusAtual(status);
+
+      if (obra?.dataLancamento) {
+        if (status === 'QUERO_VER') {
+          await notificationsService.scheduleReleaseNotification({
+            obraId: obra.id,
+            titulo: obra.titulo,
+            dataLancamento: obra.dataLancamento,
+          });
+        } else {
+          await notificationsService.cancelForObra(obra.id);
+        }
+      }
     } catch {
       setErro('Erro ao salvar status.');
+    }
+  };
+
+  const toggleFavorito = async () => {
+    if (!user) {
+      setErro('Faça login para favoritar.');
+      return;
+    }
+    
+    if (!listaFavoritosId) {
+      setErro('Sua lista de Favoritos ainda está sendo criada. Recarregue a página.');
+      return;
+    }
+
+    try {
+      if (isFavorito) {
+        await listasService.removerItem(listaFavoritosId, obra!.id);
+        setIsFavorito(false);
+        setSucesso('Removido dos favoritos!');
+      } else {
+        await listasService.adicionarItem(listaFavoritosId, obra!.id);
+        setIsFavorito(true);
+        setSucesso('Adicionado aos favoritos!');
+      }
+    } catch (err: any) {
+      setErro(err?.response?.data?.message || 'Erro ao atualizar favoritos.');
     }
   };
 
@@ -93,6 +153,7 @@ export default function ObraDetalhe() {
       setReviews(rs);
       const atualizada = await obrasService.buscarPorId(obra.id);
       setObra(atualizada);
+      setSucesso('Avaliação enviada!');
     } catch {
       setErro('Não foi possível salvar sua avaliação.');
     } finally {
@@ -156,7 +217,21 @@ export default function ObraDetalhe() {
             )}
           </div>
           <div className="detalhe-info" style={{ paddingTop: 0 }}>
-            <h1>{obra.titulo}</h1>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+              <h1>{obra.titulo}</h1>
+              {isAuthenticated && (
+                <IonIcon
+                  icon={isFavorito ? heart : heartOutline}
+                  style={{ 
+                    fontSize: 28, 
+                    color: isFavorito ? '#ff3b30' : '#b0b0c0', 
+                    cursor: 'pointer',
+                    marginTop: 4
+                  }}
+                  onClick={toggleFavorito}
+                />
+              )}
+            </div>
             {obra.tituloOriginal && (
               <p className="detalhe-original">{obra.tituloOriginal}</p>
             )}
@@ -290,6 +365,13 @@ export default function ObraDetalhe() {
           duration={3000}
           color="danger"
           onDidDismiss={() => setErro(null)}
+        />
+        <IonToast
+          isOpen={!!sucesso}
+          message={sucesso ?? ''}
+          duration={2000}
+          color="success"
+          onDidDismiss={() => setSucesso(null)}
         />
       </IonContent>
     </IonPage>

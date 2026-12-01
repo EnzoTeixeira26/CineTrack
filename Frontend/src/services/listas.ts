@@ -79,11 +79,13 @@ export const listasService = {
   adicionarItem: async (listaId: number, obraId: number, ordem?: number): Promise<ListaItem> => {
     const { data } = await api.post<ListaItem>(`/listas/${listaId}/itens`, { obraId, ordem });
     await cache.remove(`listas:itens:${listaId}`);
+    await cache.clearByPrefix('listas:user:');
     return data;
   },
 
   removerItem: async (listaId: number, obraId: number): Promise<void> => {
     await api.delete(`/listas/${listaId}/itens/${obraId}`);
     await cache.remove(`listas:itens:${listaId}`);
+    await cache.clearByPrefix('listas:user:');
   },
 };
