@@ -5,7 +5,7 @@ let storageInstance: Storage | null = null;
 const getStorage = async (): Promise<Storage> => {
   if (!storageInstance) {
     storageInstance = new Storage({
-      name: '__cinetrack_cache',
+      name: '__cinetrack_cache_v2',
       driverOrder: [Drivers.IndexedDB, Drivers.LocalStorage],
     });
     await storageInstance.create();
@@ -13,7 +13,7 @@ const getStorage = async (): Promise<Storage> => {
   return storageInstance;
 };
 
-const DEFAULT_TTL = 1000 * 60 * 60; // 1h
+const DEFAULT_TTL = 1000 * 60 * 60;
 
 interface CacheEntry<T> {
   value: T;
@@ -29,19 +29,6 @@ export const cache = {
       await storage.set(key, entry);
     } catch (err) {
       console.warn('[cache] set falhou', key, err);
-    }
-  },
-    async clearByPrefix(prefix: string): Promise<void> {
-    try {
-      const storage = await getStorage();
-      const keys = await storage.keys();
-      for (const key of keys) {
-        if (key.startsWith(prefix)) {
-          await storage.remove(key);
-        }
-      }
-    } catch (err) {
-      console.warn('[cache] clearByPrefix falhou', err);
     }
   },
 
@@ -66,6 +53,20 @@ export const cache = {
       await storage.remove(key);
     } catch (err) {
       console.warn('[cache] remove falhou', key, err);
+    }
+  },
+
+  async clearByPrefix(prefix: string): Promise<void> {
+    try {
+      const storage = await getStorage();
+      const keys = await storage.keys();
+      for (const key of keys) {
+        if (key.startsWith(prefix)) {
+          await storage.remove(key);
+        }
+      }
+    } catch (err) {
+      console.warn('[cache] clearByPrefix falhou', err);
     }
   },
 

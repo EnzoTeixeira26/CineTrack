@@ -41,7 +41,10 @@ export default function Listas() {
     setLoading(true);
     listasService
       .listarPorUsuario(user.id)
-      .then(setListas)
+      .then((data) => {
+        // BLINDAGEM AQUI
+        setListas(Array.isArray(data) ? data : []);
+      })
       .catch(() => setErro('Não foi possível carregar suas listas.'))
       .finally(() => setLoading(false));
   };
@@ -82,7 +85,7 @@ export default function Listas() {
     e.stopPropagation();
     if (!confirm('Excluir esta lista?')) return;
     try {
-      await listasService.deletar(id);
+      await listasService.deletar(id, user?.id);
       carregar();
     } catch {
       setErro('Não foi possível excluir.');

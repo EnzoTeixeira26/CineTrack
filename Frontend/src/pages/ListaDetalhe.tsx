@@ -42,9 +42,11 @@ export default function ListaDetalhe() {
         listasService.listarItens(listaId),
       ]);
       setLista(l);
-      setItens(its);
+      // BLINDAGEM: Garante que o estado itens seja sempre um Array
+      setItens(Array.isArray(its) ? its : []);
     } catch {
       setErro('Não foi possível carregar a lista.');
+      setItens([]);
     } finally {
       setLoading(false);
     }
@@ -65,7 +67,7 @@ export default function ListaDetalhe() {
       setBuscando(true);
       try {
         const p = await obrasService.buscarPorTitulo(busca.trim(), 0, 20);
-        setResultados(p.content);
+        setResultados(Array.isArray(p.content) ? p.content : []);
       } catch {
         setResultados([]);
       } finally {
@@ -91,8 +93,8 @@ export default function ListaDetalhe() {
       setBusca('');
       setResultados([]);
       carregar();
-    } catch {
-      setErro('Não foi possível adicionar (talvez já esteja na lista).');
+    } catch (err: any) {
+      setErro(err?.response?.data?.message || 'Não foi possível adicionar.');
     }
   };
 
