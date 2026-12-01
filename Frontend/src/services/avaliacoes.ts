@@ -40,12 +40,12 @@ export const avaliacoesService = {
     comentario?: string;
   }): Promise<Avaliacao> => {
     const { data } = await api.post<Avaliacao>('/avaliacoes', payload);
+
     await cache.remove(`avaliacoes:obra:${payload.obraId}`);
     await cache.remove(`avaliacoes:user:${payload.usuarioId}`);
-    
-    // 👇 ADICIONE ESTA LINHA AQUI
     await cache.remove(`obras:detail:${payload.obraId}`);
-    
+    await cache.clearByPrefix('obras:');
+
     return data;
   },
 
@@ -54,11 +54,14 @@ export const avaliacoesService = {
     payload: { nota: number; comentario?: string }
   ): Promise<Avaliacao> => {
     const { data } = await api.put<Avaliacao>(`/avaliacoes/${id}`, payload);
+
     if (data.obra?.id) {
       await cache.remove(`avaliacoes:obra:${data.obra.id}`);
       await cache.remove(`obras:detail:${data.obra.id}`);
+      await cache.clearByPrefix('obras:');
     }
     if (data.usuario?.id) await cache.remove(`avaliacoes:user:${data.usuario.id}`);
+
     return data;
   },
 

@@ -31,6 +31,19 @@ export const cache = {
       console.warn('[cache] set falhou', key, err);
     }
   },
+    async clearByPrefix(prefix: string): Promise<void> {
+    try {
+      const storage = await getStorage();
+      const keys = await storage.keys();
+      for (const key of keys) {
+        if (key.startsWith(prefix)) {
+          await storage.remove(key);
+        }
+      }
+    } catch (err) {
+      console.warn('[cache] clearByPrefix falhou', err);
+    }
+  },
 
   async get<T>(key: string): Promise<{ value: T; isStale: boolean } | null> {
     try {
